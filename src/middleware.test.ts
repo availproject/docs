@@ -1,7 +1,8 @@
+import { unstable_doesMiddlewareMatch } from "next/dist/experimental/testing/server/middleware-testing-utils";
 import { NextRequest } from "next/server";
 import { describe, expect, it } from "vitest";
 import { MARKDOWN_VARY } from "@/lib/agent-headers";
-import { middleware } from "./middleware";
+import { config, middleware } from "./middleware";
 
 function makeRequest(
   path: string,
@@ -156,5 +157,45 @@ describe("middleware", () => {
       makeRequest("/da/archived-content", "text/markdown"),
     );
     expect(res.headers.get("location")).toContain("/docs/da/");
+  });
+
+  describe("matcher", () => {
+    const matches = (url: string) =>
+      unstable_doesMiddlewareMatch({ config, url });
+
+    it("runs on pages, docs, .md requests and legacy paths", () => {
+      for (const url of [
+        "/",
+        "/docs",
+        "/docs/da/build/networks",
+        "/docs/nexus/get-started.md",
+        "/da/archived-content",
+        "/user-guides/foo",
+        "/about",
+        "/database",
+        "/no-such-page",
+      ]) {
+        expect(matches(url), url).toBe(true);
+      }
+    });
+
+    it("skips static files, API routes and Next internals", () => {
+      for (const url of [
+        "/img/logo.png",
+        "/fonts/inter.woff2",
+        "/favicon.ico",
+        "/icon.svg",
+        "/openapi.json",
+        "/robots.txt",
+        "/llms.txt",
+        "/api/search",
+        "/api/markdown/da/build",
+        "/_next/static/chunks/main.js",
+        "/og/docs/da/image.png",
+        "/ingest/e",
+      ]) {
+        expect(matches(url), url).toBe(false);
+      }
+    });
   });
 });

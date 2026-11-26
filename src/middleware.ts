@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { MARKDOWN_VARY } from "@/lib/agent-headers";
 import { agentNotFoundResponse } from "@/lib/agent-not-found";
+import { KNOWN_PAGES } from "@/lib/known-pages";
 import { applyRedirects } from "./redirect-middleware";
 
 /**
@@ -21,15 +22,16 @@ export const config = {
   matcher: [
     // The homepage participates in markdown negotiation only (see below).
     "/",
+    // Docs pages, including `.md` suffix requests that need a rewrite.
+    "/docs/:path*",
     // Every other page path, so an unknown path can answer an agent's
-    // Accept: text/markdown request with a markdown 404. API, Next internals
-    // and the OG image route never need negotiation.
-    "/((?!api/|_next/|og/|ingest/).*)",
+    // Accept: text/markdown request with a markdown 404. API, Next internals,
+    // the OG image route and static files (any path ending in an extension,
+    // e.g. images, fonts, favicon) never need negotiation or redirects, so
+    // they skip middleware entirely.
+    "/((?!api/|_next/|og/|ingest/|docs/)(?!.*\\.[a-zA-Z0-9]+$).*)",
   ],
 };
-
-/** Pages that exist outside the docs content source. */
-const KNOWN_PAGES = new Set(["/about", "/contact", "/privacy"]);
 
 /** Path prefixes that handle their own responses and are never 404-rewritten. */
 const RESERVED_PREFIXES = ["/docs", "/api", "/_next", "/og", "/ingest"];
