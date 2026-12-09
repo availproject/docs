@@ -1,6 +1,6 @@
 "use client";
 import { CaretDown, CaretUp, Envelope, Sparkle } from "@phosphor-icons/react";
-import type { Item, Node, Root } from "fumadocs-core/page-tree";
+import type { Node, Root } from "fumadocs-core/page-tree";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type React from "react";
@@ -12,6 +12,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { useAnalytics } from "@/hooks/use-analytics";
+import type { ApiItem, ApiMethod } from "@/lib/api-method-plugin";
 import { getProductTree } from "@/lib/page-tree-utils";
 import { getActiveProduct } from "@/lib/products";
 import { cn } from "@/lib/utils";
@@ -20,6 +21,14 @@ interface SidebarNavProps extends React.ComponentProps<typeof Sidebar> {
   tree: Root;
 }
 
+const methodColors: Record<ApiMethod, string> = {
+  GET: "text-green-600 dark:text-green-400",
+  POST: "text-blue-600 dark:text-blue-400",
+  PUT: "text-amber-600 dark:text-amber-400",
+  PATCH: "text-amber-600 dark:text-amber-400",
+  DELETE: "text-red-600 dark:text-red-400",
+};
+
 // Sidebar item component for pages/files
 function SidebarItem({
   item,
@@ -27,7 +36,7 @@ function SidebarItem({
   depth: _depth = 0,
   onNavigate,
 }: {
-  item: Item;
+  item: ApiItem;
   isActive: boolean;
   depth?: number;
   onNavigate?: (title: string, path: string) => void;
@@ -52,6 +61,16 @@ function SidebarItem({
           : "bg-transparent text-sidebar-item-foreground hover:bg-sidebar-item-background-hover",
       )}
     >
+      {item.method && (
+        <span
+          className={cn(
+            "w-10 shrink-0 font-mono text-xs font-semibold",
+            methodColors[item.method],
+          )}
+        >
+          {item.method}
+        </span>
+      )}
       <span className="flex-1 min-w-0 truncate leading-5">{item.name}</span>
     </Link>
   );

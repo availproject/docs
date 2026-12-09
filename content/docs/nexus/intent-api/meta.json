@@ -1,0 +1,19 @@
+{
+  "title": "Intent API",
+  "pages": [
+    "quickstart",
+    "overview",
+    "---Core---",
+    "reference/get-quote",
+    "reference/submit-intent",
+    "reference/get-intent-status",
+    "---RFFs---",
+    "reference/get-rff",
+    "reference/list-rffs",
+    "reference/list-external-rffs",
+    "---Utilities---",
+    "reference/get-chains",
+    "reference/get-tokens",
+    "reference/get-balances"
+  ]
+}

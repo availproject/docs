@@ -15,6 +15,7 @@ export const docs = defineDocs({
   docs: {
     schema: frontmatterSchema.extend({
       sidebarTitle: z.string().optional(),
+      method: z.enum(["GET", "POST", "PUT", "PATCH", "DELETE"]).optional(),
     }),
     postprocess: {
       includeProcessedMarkdown: true,

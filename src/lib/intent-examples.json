@@ -1,0 +1,911 @@
+{
+  "post /api/v1/intent/quote": {
+    "params": {
+      "x-nexus-client-id": "acme-wallet"
+    },
+    "body": {
+      "sender": "0x742d35cc6634c0532925a3b844bc9e7595f0beb7",
+      "tradeType": "exactInput",
+      "input": [
+        {
+          "chainId": "EVM_42161",
+          "token": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+          "amount": "10000000"
+        }
+      ],
+      "output": {
+        "chainId": "EVM_8453",
+        "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+      }
+    },
+    "response": {
+      "quoteId": "0xa196f8f2fe89e9f4f82764a76c4ff9dab002c9c9dda0dd7fd0a14793afc4d0dd",
+      "provider": "mayan",
+      "tradeType": "exactInput",
+      "supportsDestinationCalls": false,
+      "isExecutable": false,
+      "executionWarnings": [
+        {
+          "code": "INSUFFICIENT_BALANCE",
+          "message": "Selected source balances do not cover the required amount and deposit fee",
+          "shortfalls": [
+            {
+              "chainId": 42161,
+              "address": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+              "required": "10000000",
+              "actual": "0"
+            }
+          ]
+        }
+      ],
+      "input": [
+        {
+          "chainId": "EVM_42161",
+          "tokenAddress": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+          "tokenSymbol": "USDC",
+          "amount": "9985628",
+          "amountUsd": "9.984550",
+          "depositFee": "14372",
+          "depositFeeUsd": "0.014370",
+          "totalRequired": "10000000",
+          "totalRequiredUsd": "9.998920"
+        }
+      ],
+      "sourceVerdicts": [
+        {
+          "chainId": "EVM_42161",
+          "tokenAddress": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+          "tokenSymbol": "USDC",
+          "state": "selected"
+        }
+      ],
+      "output": {
+        "chainId": "EVM_8453",
+        "tokenAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "amount": "9959151",
+        "amountUsd": "9.958075"
+      },
+      "minAmountOut": "9959151",
+      "minAmountOutUsd": "9.958075",
+      "fees": {
+        "deposit": "14372",
+        "protocol": "0",
+        "solver": "0",
+        "fulfillment": "0",
+        "protocolUsd": "0.000000",
+        "solverUsd": "0.000000",
+        "fulfillmentUsd": "0.000000",
+        "depositUsd": "0.014370"
+      },
+      "quoteSignature": "0x90679307f110a2e1848a5d7a244f51cd64c0e834313bfc6cba55b9677657cb2518b9e20f03d9eff1dc5db33cdb1abc7270fdf4347c68e95c7552bbe7839912461b",
+      "expiry": "1792496668",
+      "rff": {
+        "destination_universe": "EVM",
+        "destination_chain_id": "0x0000000000000000000000000000000000000000000000000000000000002105",
+        "recipient_address": "0x000000000000000000000000742d35cc6634c0532925a3b844bc9e7595f0beb7",
+        "destinations": [
+          {
+            "contract_address": "0x000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+            "value": "9959151"
+          }
+        ],
+        "nonce": "1792495768933",
+        "expiry": "1792496668",
+        "parties": [
+          {
+            "universe": "EVM",
+            "address": "0x000000000000000000000000742d35cc6634c0532925a3b844bc9e7595f0beb7"
+          }
+        ],
+        "sources": [
+          {
+            "universe": "EVM",
+            "chain_id": "0x000000000000000000000000000000000000000000000000000000000000a4b1",
+            "contract_address": "0x000000000000000000000000af88d065e77c8cc2239327c5edb3a432268e5831",
+            "value": "9985628",
+            "fee": "14372",
+            "payload_hash": "0x3ed570fe7b995ea74da87a2404bae2ec41fcf49dd6a7c47148011997a9133c94",
+            "payload": {
+              "protocol_tag": "mayan-swift-v2",
+              "target": "0x337685fdaB40D39bd02028545a4FfA7D287cC3E2",
+              "calldata": "0xe4269fc4000000000000000000000000af88d065e77c8cc2239327c5edb3a432268e58310000000000000000000000000000000000000000000000000000000000985e5c0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000040ffe85a28dc9993541449464d7529a92214296000000000000000000000000000000000000000000000000000000000000001200000000000000000000000000000000000000000000000000000000000000244a3a30834000000000000000000000000af88d065e77c8cc2239327c5edb3a432268e58310000000000000000000000000000000000000000000000000000000000985e5c0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000742d35cc6634c0532925a3b844bc9e7595f0beb7000000000000000000000000742d35cc6634c0532925a3b844bc9e7595f0beb7000000000000000000000000000000000000000000000000000000000000001e0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000000000000000000000000000000000000097f6ef000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005cf0000000000000000000000000000000000000000000000000000000000002df8000000000000000000000000000000000000000000000000000000006ad7541b00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003350548c5781bf6fc1119851a7b4ee59b1265418a947c644160fe461ef4adf71d0000000000000000000000000000000000000000000000000000000000000220000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "arbitrary_data": "0x"
+            },
+            "quote": {
+              "meta": {
+                "advertisedDescription": "Bridge faster and receive  USDC *in 1 min!*",
+                "advertisedTitle": "Swift mode is available",
+                "icon": "https://cdn.mayan.finance/fast_icon.png",
+                "switchText": "Switching to Swift mode",
+                "title": "Swift"
+              },
+              "maxUserGasDrop": 0.001383483216006543,
+              "sendTransactionCost": 0,
+              "rentCost": "3000000",
+              "gasless": false,
+              "quoteId": "0x350548c5781bf6fc1119851a7b4ee59b",
+              "swiftVerifiedInputAddress": "",
+              "swiftWrapAndLock": false,
+              "swiftInputContractStandard": "erc20",
+              "swiftVersion": "V2",
+              "swiftMayanContract": "0x40fFE85A28DC9993541449464d7529a922142960",
+              "swiftAuctionMode": 3,
+              "minMiddleAmount": 9.985628,
+              "swiftInputContract": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+              "swiftInputDecimals": 6,
+              "slippageBps": 300,
+              "effectiveAmountIn": 9.985628,
+              "effectiveAmountIn64": "9985628",
+              "expectedAmountOut": 9.959151,
+              "price": 0.9995999328418895,
+              "priceImpact": null,
+              "minAmountOut": 9.959151,
+              "minReceived": 9.959151,
+              "route": null,
+              "swapRelayerFee": null,
+              "swapRelayerFee64": null,
+              "redeemRelayerFee": null,
+              "redeemRelayerFee64": null,
+              "solanaRelayerFee": null,
+              "solanaRelayerFee64": null,
+              "refundRelayerFee": null,
+              "refundRelayerFee64": "11768",
+              "cancelRelayerFee64": "1487",
+              "submitRelayerFee64": "0",
+              "deadline64": "1792496667",
+              "clientRelayerFeeSuccess": null,
+              "clientRelayerFeeRefund": 0.013115896644479064,
+              "fromToken": {
+                "name": "USDC",
+                "standard": "erc20",
+                "hasAuction": true,
+                "symbol": "USDC",
+                "mint": "CR4xnGrhsu1fWNPoX4KbTUUtqGMF3mzRLfj4S6YEs1Yo",
+                "verified": true,
+                "contract": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+                "chainId": 42161,
+                "wChainId": 23,
+                "decimals": 6,
+                "logoURI": "https://assets.coingecko.com/coins/images/6319/small/usdc.png?1696506694",
+                "coingeckoId": "usd-coin",
+                "pythUsdPriceId": "0xeaa020c61cc479712813461ce153894a96a6c00b21ed0cfc2798d1f9a9e9c94a",
+                "realOriginContractAddress": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+                "realOriginChainId": 23,
+                "supportsPermit": true,
+                "peggedAsset": "USD"
+              },
+              "fromChain": "arbitrum",
+              "toToken": {
+                "name": "USDC",
+                "standard": "erc20",
+                "hasAuction": true,
+                "symbol": "USDC",
+                "mint": "EfqRM8ZGWhDTKJ7BHmFvNagKVu3AxQRDQs8WMMaoBCu6",
+                "verified": true,
+                "contract": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+                "chainId": 8453,
+                "wChainId": 30,
+                "decimals": 6,
+                "logoURI": "https://assets.coingecko.com/coins/images/6319/small/usdc.png?1696506694",
+                "coingeckoId": "usd-coin",
+                "pythUsdPriceId": "0xeaa020c61cc479712813461ce153894a96a6c00b21ed0cfc2798d1f9a9e9c94a",
+                "realOriginContractAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+                "realOriginChainId": 30,
+                "supportsPermit": true,
+                "peggedAsset": "USD"
+              },
+              "toTokenPrice": 0.9997987500000001,
+              "toChain": "base",
+              "mintDecimals": null,
+              "gasDrop": 0,
+              "eta": 1,
+              "etaSeconds": 3,
+              "clientEta": "3s",
+              "bridgeFee": 0,
+              "suggestedPriorityFee": 0,
+              "type": "SWIFT",
+              "priceStat": {
+                "ratio": 0.9996008339310258,
+                "status": "GOOD"
+              },
+              "referrerBps": 0,
+              "protocolBps": 0,
+              "protocolFeeUsd": 0,
+              "referrerFeeUsd": 0,
+              "onlyBridging": false,
+              "sourceSwapExpense": 0,
+              "relayer": null,
+              "expectedAmountOutBaseUnits": "9959151",
+              "minAmountOutBaseUnits": "9959151",
+              "minReceivedBaseUnits": "9959151",
+              "signature": "0x719692ac41a9254a1f95aaaee65efe081c44f06ae6783858621df7c03b35647976934dcfb3bfee70a1c7f8aee8ca6493cf17b515d63f01bd2000ed6dabc8ea4f1c"
+            }
+          }
+        ],
+        "arbitrary_data": "0x"
+      },
+      "rffHash": "0xa196f8f2fe89e9f4f82764a76c4ff9dab002c9c9dda0dd7fd0a14793afc4d0dd",
+      "allowances": [
+        {
+          "universe": "EVM",
+          "chainId": 42161,
+          "tokenAddress": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+          "spender": "0x86B60E813f9b739516dDbDc443526be5Ef8336aa",
+          "owner": "0x742d35cc6634c0532925a3b844bc9e7595f0beb7",
+          "current": "0",
+          "required": "10000000",
+          "deficit": "10000000",
+          "authorizationType": "permit",
+          "approval": {
+            "type": "erc20_approve",
+            "to": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+            "data": "0x095ea7b300000000000000000000000086b60e813f9b739516ddbdc443526be5ef8336aa0000000000000000000000000000000000000000000000000000000000989680",
+            "value": "0"
+          }
+        }
+      ],
+      "nativeTransactions": [],
+      "submitRequirements": {
+        "requiredSignatures": [
+          {
+            "kind": "intent",
+            "universe": "EVM",
+            "signingScheme": "personal_sign",
+            "data": {
+              "messagePrefix": "Sign this intent to proceed \n",
+              "message": "0x5369676e207468697320696e74656e7420746f2070726f63656564200a307861313936663866326665383965396634663832373634613736633466663964616230303263396339646461306464376664306131343739336166633464306464",
+              "hash": "0xa196f8f2fe89e9f4f82764a76c4ff9dab002c9c9dda0dd7fd0a14793afc4d0dd"
+            }
+          },
+          {
+            "kind": "sourceApproval",
+            "universe": "EVM",
+            "chainId": 42161,
+            "tokenAddress": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+            "signingScheme": "eip712",
+            "data": {
+              "domain": {
+                "name": "USD Coin",
+                "version": "2",
+                "chainId": 42161,
+                "verifyingContract": "0xaf88d065e77c8cc2239327c5edb3a432268e5831"
+              },
+              "types": {
+                "Permit": [
+                  {
+                    "name": "owner",
+                    "type": "address"
+                  },
+                  {
+                    "name": "spender",
+                    "type": "address"
+                  },
+                  {
+                    "name": "value",
+                    "type": "uint256"
+                  },
+                  {
+                    "name": "nonce",
+                    "type": "uint256"
+                  },
+                  {
+                    "name": "deadline",
+                    "type": "uint256"
+                  }
+                ]
+              },
+              "primaryType": "Permit",
+              "message": {
+                "owner": "0x742d35cc6634c0532925a3b844bc9e7595f0beb7",
+                "spender": "0x86B60E813f9b739516dDbDc443526be5Ef8336aa",
+                "value": "10000000",
+                "nonce": "0",
+                "deadline": "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+              }
+            }
+          }
+        ],
+        "requiresApprovals": true,
+        "requiresNativeTxReceipts": false
+      }
+    }
+  },
+  "post /api/v1/intent/submit": {
+    "params": {
+      "x-nexus-client-id": "acme-wallet"
+    },
+    "body": {
+      "provider": "mayan",
+      "fees": {
+        "deposit": "14372",
+        "protocol": "0",
+        "solver": "0",
+        "fulfillment": "0",
+        "protocolUsd": "0.000000",
+        "solverUsd": "0.000000",
+        "fulfillmentUsd": "0.000000",
+        "depositUsd": "0.014370"
+      },
+      "quoteSignature": "0x90679307f110a2e1848a5d7a244f51cd64c0e834313bfc6cba55b9677657cb2518b9e20f03d9eff1dc5db33cdb1abc7270fdf4347c68e95c7552bbe7839912461b",
+      "rff": {
+        "destination_universe": "EVM",
+        "destination_chain_id": "0x0000000000000000000000000000000000000000000000000000000000002105",
+        "recipient_address": "0x000000000000000000000000742d35cc6634c0532925a3b844bc9e7595f0beb7",
+        "destinations": [
+          {
+            "contract_address": "0x000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+            "value": "9959151"
+          }
+        ],
+        "nonce": "1792495768933",
+        "expiry": "1792496668",
+        "parties": [
+          {
+            "universe": "EVM",
+            "address": "0x000000000000000000000000742d35cc6634c0532925a3b844bc9e7595f0beb7"
+          }
+        ],
+        "sources": [
+          {
+            "universe": "EVM",
+            "chain_id": "0x000000000000000000000000000000000000000000000000000000000000a4b1",
+            "contract_address": "0x000000000000000000000000af88d065e77c8cc2239327c5edb3a432268e5831",
+            "value": "9985628",
+            "fee": "14372",
+            "payload_hash": "0x3ed570fe7b995ea74da87a2404bae2ec41fcf49dd6a7c47148011997a9133c94",
+            "payload": {
+              "protocol_tag": "mayan-swift-v2",
+              "target": "0x337685fdaB40D39bd02028545a4FfA7D287cC3E2",
+              "calldata": "0xe4269fc4000000000000000000000000af88d065e77c8cc2239327c5edb3a432268e58310000000000000000000000000000000000000000000000000000000000985e5c0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000040ffe85a28dc9993541449464d7529a92214296000000000000000000000000000000000000000000000000000000000000001200000000000000000000000000000000000000000000000000000000000000244a3a30834000000000000000000000000af88d065e77c8cc2239327c5edb3a432268e58310000000000000000000000000000000000000000000000000000000000985e5c0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000742d35cc6634c0532925a3b844bc9e7595f0beb7000000000000000000000000742d35cc6634c0532925a3b844bc9e7595f0beb7000000000000000000000000000000000000000000000000000000000000001e0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000000000000000000000000000000000000097f6ef000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005cf0000000000000000000000000000000000000000000000000000000000002df8000000000000000000000000000000000000000000000000000000006ad7541b00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003350548c5781bf6fc1119851a7b4ee59b1265418a947c644160fe461ef4adf71d0000000000000000000000000000000000000000000000000000000000000220000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "arbitrary_data": "0x"
+            },
+            "quote": {
+              "meta": {
+                "advertisedDescription": "Bridge faster and receive  USDC *in 1 min!*",
+                "advertisedTitle": "Swift mode is available",
+                "icon": "https://cdn.mayan.finance/fast_icon.png",
+                "switchText": "Switching to Swift mode",
+                "title": "Swift"
+              },
+              "maxUserGasDrop": 0.001383483216006543,
+              "sendTransactionCost": 0,
+              "rentCost": "3000000",
+              "gasless": false,
+              "quoteId": "0x350548c5781bf6fc1119851a7b4ee59b",
+              "swiftVerifiedInputAddress": "",
+              "swiftWrapAndLock": false,
+              "swiftInputContractStandard": "erc20",
+              "swiftVersion": "V2",
+              "swiftMayanContract": "0x40fFE85A28DC9993541449464d7529a922142960",
+              "swiftAuctionMode": 3,
+              "minMiddleAmount": 9.985628,
+              "swiftInputContract": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+              "swiftInputDecimals": 6,
+              "slippageBps": 300,
+              "effectiveAmountIn": 9.985628,
+              "effectiveAmountIn64": "9985628",
+              "expectedAmountOut": 9.959151,
+              "price": 0.9995999328418895,
+              "priceImpact": null,
+              "minAmountOut": 9.959151,
+              "minReceived": 9.959151,
+              "route": null,
+              "swapRelayerFee": null,
+              "swapRelayerFee64": null,
+              "redeemRelayerFee": null,
+              "redeemRelayerFee64": null,
+              "solanaRelayerFee": null,
+              "solanaRelayerFee64": null,
+              "refundRelayerFee": null,
+              "refundRelayerFee64": "11768",
+              "cancelRelayerFee64": "1487",
+              "submitRelayerFee64": "0",
+              "deadline64": "1792496667",
+              "clientRelayerFeeSuccess": null,
+              "clientRelayerFeeRefund": 0.013115896644479064,
+              "fromToken": {
+                "name": "USDC",
+                "standard": "erc20",
+                "hasAuction": true,
+                "symbol": "USDC",
+                "mint": "CR4xnGrhsu1fWNPoX4KbTUUtqGMF3mzRLfj4S6YEs1Yo",
+                "verified": true,
+                "contract": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+                "chainId": 42161,
+                "wChainId": 23,
+                "decimals": 6,
+                "logoURI": "https://assets.coingecko.com/coins/images/6319/small/usdc.png?1696506694",
+                "coingeckoId": "usd-coin",
+                "pythUsdPriceId": "0xeaa020c61cc479712813461ce153894a96a6c00b21ed0cfc2798d1f9a9e9c94a",
+                "realOriginContractAddress": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+                "realOriginChainId": 23,
+                "supportsPermit": true,
+                "peggedAsset": "USD"
+              },
+              "fromChain": "arbitrum",
+              "toToken": {
+                "name": "USDC",
+                "standard": "erc20",
+                "hasAuction": true,
+                "symbol": "USDC",
+                "mint": "EfqRM8ZGWhDTKJ7BHmFvNagKVu3AxQRDQs8WMMaoBCu6",
+                "verified": true,
+                "contract": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+                "chainId": 8453,
+                "wChainId": 30,
+                "decimals": 6,
+                "logoURI": "https://assets.coingecko.com/coins/images/6319/small/usdc.png?1696506694",
+                "coingeckoId": "usd-coin",
+                "pythUsdPriceId": "0xeaa020c61cc479712813461ce153894a96a6c00b21ed0cfc2798d1f9a9e9c94a",
+                "realOriginContractAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+                "realOriginChainId": 30,
+                "supportsPermit": true,
+                "peggedAsset": "USD"
+              },
+              "toTokenPrice": 0.9997987500000001,
+              "toChain": "base",
+              "mintDecimals": null,
+              "gasDrop": 0,
+              "eta": 1,
+              "etaSeconds": 3,
+              "clientEta": "3s",
+              "bridgeFee": 0,
+              "suggestedPriorityFee": 0,
+              "type": "SWIFT",
+              "priceStat": {
+                "ratio": 0.9996008339310258,
+                "status": "GOOD"
+              },
+              "referrerBps": 0,
+              "protocolBps": 0,
+              "protocolFeeUsd": 0,
+              "referrerFeeUsd": 0,
+              "onlyBridging": false,
+              "sourceSwapExpense": 0,
+              "relayer": null,
+              "expectedAmountOutBaseUnits": "9959151",
+              "minAmountOutBaseUnits": "9959151",
+              "minReceivedBaseUnits": "9959151",
+              "signature": "0x719692ac41a9254a1f95aaaee65efe081c44f06ae6783858621df7c03b35647976934dcfb3bfee70a1c7f8aee8ca6493cf17b515d63f01bd2000ed6dabc8ea4f1c"
+            }
+          }
+        ],
+        "arbitrary_data": "0x"
+      },
+      "signatures": [
+        {
+          "kind": "intent",
+          "universe": "EVM",
+          "signingScheme": "personal_sign",
+          "signature": "0xababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab"
+        },
+        {
+          "kind": "sourceApproval",
+          "universe": "EVM",
+          "chainId": 42161,
+          "tokenAddress": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+          "signingScheme": "eip712",
+          "signature": "0xababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab"
+        }
+      ]
+    },
+    "response": {
+      "quoteId": "0xa196f8f2fe89e9f4f82764a76c4ff9dab002c9c9dda0dd7fd0a14793afc4d0dd",
+      "status": "created"
+    }
+  },
+  "get /api/v1/intent/status/{id}": {
+    "params": {
+      "x-nexus-client-id": "acme-wallet",
+      "id": "0xb70651a7f9fed75dfa3876469b4453f1ac5806a7e7fb870fa57b04d76a0da9cc"
+    },
+    "response": {
+      "quoteId": "0xb70651a7f9fed75dfa3876469b4453f1ac5806a7e7fb870fa57b04d76a0da9cc",
+      "provider": "nexus-v2",
+      "rff": {
+        "sources": [
+          {
+            "universe": "EVM",
+            "chain_id": "0x1",
+            "contract_address": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "value": "507125872000000",
+            "fee": "0"
+          }
+        ],
+        "destination_universe": "EVM",
+        "destination_chain_id": "0x1237",
+        "recipient_address": "0x0000000000000000000000005931c7252658b763c26e9487bb367dad46b00000",
+        "destinations": [
+          {
+            "contract_address": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "value": "500000000000000"
+          }
+        ],
+        "nonce": "1792483579842",
+        "expiry": "1792484479",
+        "parties": [
+          {
+            "universe": "EVM",
+            "address": "0x0000000000000000000000005931c7252658b763c26e9487bb367dad46b00000"
+          }
+        ]
+      },
+      "status": "fulfilled",
+      "progress": {
+        "kind": "completed"
+      },
+      "substatus": "completed"
+    }
+  },
+  "get /api/v1/intent/rff/{hash}": {
+    "params": {
+      "x-nexus-client-id": "acme-wallet",
+      "hash": "0xb70651a7f9fed75dfa3876469b4453f1ac5806a7e7fb870fa57b04d76a0da9cc"
+    },
+    "response": {
+      "request": {
+        "sources": [
+          {
+            "universe": "EVM",
+            "chain_id": "0x1",
+            "contract_address": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "value": "507125872000000",
+            "fee": "0"
+          }
+        ],
+        "destination_universe": "EVM",
+        "destination_chain_id": "0x1237",
+        "recipient_address": "0x0000000000000000000000005931c7252658b763c26e9487bb367dad46b00000",
+        "destinations": [
+          {
+            "contract_address": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "value": "500000000000000"
+          }
+        ],
+        "nonce": "1792483579842",
+        "expiry": "1792484479",
+        "parties": [
+          {
+            "universe": "EVM",
+            "address": "0x0000000000000000000000005931c7252658b763c26e9487bb367dad46b00000"
+          }
+        ]
+      },
+      "request_hash": "0xb70651a7f9fed75dfa3876469b4453f1ac5806a7e7fb870fa57b04d76a0da9cc",
+      "status": "fulfilled",
+      "signature": "0x8dbe7d086c99c6e2a843a2b4676891b2f30270789cd8636ae35fda0b5c5099692966afcfecf169817d2c6f581a93ce93d8e92231141f8cd51a1c816ad52701891b",
+      "solver": "0x000000000000000000000000df01470cc73f7c0ca427baf725e3f7774d86c6d7",
+      "legs": []
+    }
+  },
+  "get /api/v1/intent/rffs": {
+    "params": {
+      "x-nexus-client-id": "acme-wallet",
+      "limit": "1"
+    },
+    "response": {
+      "rffs": [
+        {
+          "request_hash": "0xb70651a7f9fed75dfa3876469b4453f1ac5806a7e7fb870fa57b04d76a0da9cc",
+          "request": {
+            "sources": [
+              {
+                "universe": "EVM",
+                "chain_id": "0x1",
+                "contract_address": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                "value": "0x1cd3a7174fc00",
+                "fee": "0x0"
+              }
+            ],
+            "destination_universe": "EVM",
+            "destination_chain_id": "0x1237",
+            "recipient_address": "0x0000000000000000000000005931c7252658b763c26e9487bb367dad46b00000",
+            "destinations": [
+              {
+                "contract_address": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                "value": "0x1c6bf52634000"
+              }
+            ],
+            "nonce": "0x1a15858d7c2",
+            "expiry": "0x6ad7247f",
+            "parties": [
+              {
+                "universe": "EVM",
+                "address": "0x0000000000000000000000005931c7252658b763c26e9487bb367dad46b00000"
+              }
+            ]
+          },
+          "signature": "0x8dbe7d086c99c6e2a843a2b4676891b2f30270789cd8636ae35fda0b5c5099692966afcfecf169817d2c6f581a93ce93d8e92231141f8cd51a1c816ad52701891b",
+          "status": "fulfilled",
+          "solver": "0x000000000000000000000000df01470cc73f7c0ca427baf725e3f7774d86c6d7"
+        }
+      ],
+      "total": 1
+    }
+  },
+  "get /api/v1/intent/rffs-external": {
+    "params": {
+      "x-nexus-client-id": "acme-wallet",
+      "limit": "1"
+    },
+    "response": {
+      "rffs": [
+        {
+          "request": {
+            "nonce": "1792159877071",
+            "expiry": "1792160777",
+            "parties": [
+              {
+                "address": "0x000000000000000000000000c8fa0282f0fe66af79ef4bbf21db1bd2b3156eff",
+                "universe": "EVM"
+              }
+            ],
+            "sources": [
+              {
+                "fee": "0",
+                "value": "100000000000000000",
+                "chain_id": "0x000000000000000000000000000000000000000000000000000000000000a86a",
+                "universe": "EVM",
+                "payload_hash": "0xbb30508c2177a16de64f344aeaf6ff91259397d66d90a7f6cb7a3e73f66147c5",
+                "contract_address": "0x0000000000000000000000000000000000000000000000000000000000000000"
+              },
+              {
+                "fee": "0",
+                "value": "600000000000000",
+                "chain_id": "0x0000000000000000000000000000000000000000000000000000000000000038",
+                "universe": "EVM",
+                "payload_hash": "0x8c7bfd5f49f110cf39b4f7b01d16b2aff6dc5f3f8375cbcced2b8f7da82995c3",
+                "contract_address": "0x0000000000000000000000000000000000000000000000000000000000000000"
+              },
+              {
+                "fee": "707",
+                "value": "699293",
+                "chain_id": "0x000000000000000000000000000000000000000000000000000000000000008f",
+                "universe": "EVM",
+                "payload_hash": "0x3f9251c82184faa78c4077c8131584c049f2dcdacdab0d8b31a19ca155f124e9",
+                "contract_address": "0x000000000000000000000000754704bc059f8c67012fed69bc8a327a5aafb603"
+              }
+            ],
+            "destinations": [
+              {
+                "value": "846011478296794",
+                "contract_address": "0x0000000000000000000000000000000000000000000000000000000000000000"
+              }
+            ],
+            "arbitrary_data": "0x",
+            "recipient_address": "0x000000000000000000000000c8fa0282f0fe66af79ef4bbf21db1bd2b3156eff",
+            "destination_chain_id": "0x000000000000000000000000000000000000000000000000000000000000a4b1",
+            "destination_universe": "EVM"
+          },
+          "request_hash": "0x384c2c76dc3e2d6f3fc5090041a2e534f38653f7d44ea96666f614cedb58b12f",
+          "status": "fulfilled",
+          "signature": "0x81fc22a06b383eb180d28db203ef4698cdd74a7399feb5b57f10b121c9c8ef4531cf747e52714cb1508ae1c8b58facc487eaf96ff88f30b3c4cbb992b6d8bd081c",
+          "solver": null,
+          "created_at": 1792159899,
+          "updated_at": 1792159905
+        }
+      ],
+      "total": 95
+    }
+  },
+  "get /api/v1/intent/chains": {
+    "params": {
+      "x-nexus-client-id": "acme-wallet",
+      "sourceChain": "EVM_42161",
+      "sourceToken": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831"
+    },
+    "response": [
+      {
+        "chainId": "EVM_10",
+        "name": "Optimism",
+        "nativeCurrency": {
+          "name": "Ether",
+          "symbol": "ETH",
+          "decimals": 18,
+          "coingeckoId": "ethereum",
+          "logo": "https://raw.githubusercontent.com/availproject/nexus-assets/main/tokens/eth/logo.png"
+        },
+        "logo": "https://raw.githubusercontent.com/availproject/nexus-assets/main/chains/optimism/logo.png",
+        "rpcUrl": "https://rpcs.avail.so/optimism",
+        "explorerUrl": "https://optimistic.etherscan.io",
+        "vaultAddress": "0x86B60E813f9b739516dDbDc443526be5Ef8336aa",
+        "multicallAddress": "0xcA11bde05977b3631167028862bE2a173976CA11",
+        "sponsored": true,
+        "eip7702Enabled": true,
+        "swapSupported": true,
+        "tenderlyNetwork": "optimism",
+        "asSource": [],
+        "asDestination": ["nexus-v2", "mayan", "relay"]
+      },
+      {
+        "chainId": "EVM_8453",
+        "name": "Base",
+        "nativeCurrency": {
+          "name": "Ether",
+          "symbol": "ETH",
+          "decimals": 18,
+          "coingeckoId": "ethereum",
+          "logo": "https://raw.githubusercontent.com/availproject/nexus-assets/main/tokens/eth/logo.png"
+        },
+        "logo": "https://raw.githubusercontent.com/availproject/nexus-assets/main/chains/base/logo.png",
+        "rpcUrl": "https://rpcs.avail.so/base",
+        "explorerUrl": "https://basescan.org",
+        "vaultAddress": "0x86B60E813f9b739516dDbDc443526be5Ef8336aa",
+        "multicallAddress": "0xcA11bde05977b3631167028862bE2a173976CA11",
+        "sponsored": true,
+        "eip7702Enabled": true,
+        "swapSupported": true,
+        "tenderlyNetwork": "base",
+        "asSource": [],
+        "asDestination": ["nexus-v2", "mayan", "relay"]
+      }
+    ]
+  },
+  "get /api/v1/intent/tokens": {
+    "params": {
+      "x-nexus-client-id": "acme-wallet",
+      "symbol": "USDC",
+      "limit": "2"
+    },
+    "response": {
+      "tokens": [
+        {
+          "universe": "EVM",
+          "chainId": "EVM_1",
+          "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "symbol": "USDC",
+          "name": "USD Coin",
+          "decimals": 6,
+          "isNative": false,
+          "verified": true,
+          "logo": "https://raw.githubusercontent.com/availproject/nexus-assets/main/tokens/usdc/logo.png",
+          "coingeckoId": "usd-coin",
+          "asSource": [
+            {
+              "id": "nexus-v2",
+              "currencyId": 1
+            },
+            {
+              "id": "mayan"
+            },
+            {
+              "id": "relay"
+            }
+          ],
+          "asDestination": [
+            {
+              "id": "nexus-v2",
+              "currencyId": 1
+            },
+            {
+              "id": "mayan"
+            },
+            {
+              "id": "relay"
+            }
+          ],
+          "permit": {
+            "variant": "eip2612",
+            "version": "2"
+          },
+          "sponsoredApproval": true
+        },
+        {
+          "universe": "EVM",
+          "chainId": "EVM_10",
+          "address": "0x0b2c639c533813f4aa9d7837caf62653d097ff85",
+          "symbol": "USDC",
+          "name": "USD Coin",
+          "decimals": 6,
+          "isNative": false,
+          "verified": true,
+          "logo": "https://raw.githubusercontent.com/availproject/nexus-assets/main/tokens/usdc/logo.png",
+          "coingeckoId": "usd-coin",
+          "asSource": [
+            {
+              "id": "nexus-v2",
+              "currencyId": 1
+            },
+            {
+              "id": "mayan"
+            },
+            {
+              "id": "relay"
+            }
+          ],
+          "asDestination": [
+            {
+              "id": "nexus-v2",
+              "currencyId": 1
+            },
+            {
+              "id": "mayan"
+            },
+            {
+              "id": "relay"
+            }
+          ],
+          "permit": {
+            "variant": "eip2612",
+            "version": "2"
+          },
+          "sponsoredApproval": true
+        }
+      ],
+      "offset": 0,
+      "limit": 2,
+      "total": 30
+    }
+  },
+  "get /api/v1/intent/balances/{account}": {
+    "params": {
+      "x-nexus-client-id": "acme-wallet",
+      "account": "0x742d35cc6634c0532925a3b844bc9e7595f0beb7"
+    },
+    "response": {
+      "balances": [
+        {
+          "universe": "EVM",
+          "chainId": "EVM_1",
+          "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "name": "Tether USD",
+          "symbol": "USDT",
+          "decimals": 6,
+          "isNative": false,
+          "verified": true,
+          "logo": "https://raw.githubusercontent.com/availproject/nexus-assets/main/tokens/usdt/logo.png",
+          "coingeckoId": "tether",
+          "providers": [
+            {
+              "id": "nexus-v2",
+              "currencyId": 2
+            },
+            {
+              "id": "mayan"
+            },
+            {
+              "id": "relay"
+            }
+          ],
+          "actualBalance": "200000000",
+          "usableBalance": "200000000",
+          "balance": "200000000",
+          "valueUsd": 199.84,
+          "priceSource": "oracle",
+          "usable": true
+        },
+        {
+          "universe": "EVM",
+          "chainId": "EVM_8453",
+          "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "name": "USD Coin",
+          "symbol": "USDC",
+          "decimals": 6,
+          "isNative": false,
+          "verified": true,
+          "logo": "https://raw.githubusercontent.com/availproject/nexus-assets/main/tokens/usdc/logo.png",
+          "coingeckoId": "usd-coin",
+          "providers": [
+            {
+              "id": "nexus-v2",
+              "currencyId": 1
+            },
+            {
+              "id": "mayan"
+            },
+            {
+              "id": "relay"
+            }
+          ],
+          "actualBalance": "50000",
+          "usableBalance": "50000",
+          "balance": "50000",
+          "valueUsd": 0.05,
+          "priceSource": "oracle",
+          "usable": true
+        }
+      ],
+      "errored": true
+    }
+  }
+}

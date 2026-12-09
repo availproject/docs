@@ -6,12 +6,14 @@ import { notFound } from "next/navigation";
 import { z } from "zod";
 import { OnThisPage } from "@/components/helpers/on-this-page";
 import { TrackPageVisit } from "@/components/helpers/track-page-visit";
+import { IntentAPI } from "@/components/mdx/intent-api";
 import { mdxComponents } from "@/components/mdx/mdx-components";
 import { PageFooter } from "@/components/mdx/page-footer";
 import { Badge } from "@/components/ui/badge";
 import { getProductTree } from "@/lib/page-tree-utils";
 import { source } from "@/lib/source";
 import { organizationLd } from "@/lib/structured-data";
+import { cn } from "@/lib/utils";
 
 export const revalidate = false;
 export const dynamic = "force-static";
@@ -92,6 +94,8 @@ export default async function Page(props: {
       hideRightSidebar: z.boolean().optional(),
     })
     .parse(attributes);
+  // API route pages use the full width for their reference and playground columns
+  const isApiRoute = page.data.method !== undefined;
 
   // Build breadcrumbs from the page path
   const breadcrumbs = page.url
@@ -109,10 +113,12 @@ export default async function Page(props: {
         widgets: "Widgets",
         "nexus-sdk": "Nexus SDK",
         "api-reference": "API Reference",
+        "intent-api": "Intent API",
       };
       const pathLabels: Record<string, string> = {
         "docs/nexus/nexus-sdk/get-started": "Manual Setup",
         "docs/nexus/widgets/get-started": "Manual Setup",
+        "docs/nexus/intent-api/reference": "API Reference",
       };
       const label =
         pathLabels[pathSoFar] ??
@@ -177,7 +183,12 @@ export default async function Page(props: {
       <script type="application/ld+json">{JSON.stringify(breadcrumbLd)}</script>
       <script type="application/ld+json">{JSON.stringify(articleLd)}</script>
       <div className="flex min-w-0 flex-1 flex-col bg-background xl:pl-10 2xl:pl-20">
-        <div className="mx-auto flex w-full max-w-160 min-w-0 flex-1 flex-col gap-20 px-4 py-10 md:px-0 md:py-20">
+        <div
+          className={cn(
+            "mx-auto flex w-full min-w-0 flex-1 flex-col gap-20 px-4 py-10 md:px-0 md:py-20",
+            isApiRoute ? "max-w-300 xl:pr-10 2xl:pr-20" : "max-w-160",
+          )}
+        >
           {/* Content sections */}
           <div className="flex flex-1 flex-col gap-4">
             {/* Header section with breadcrumbs and title */}
@@ -187,7 +198,7 @@ export default async function Page(props: {
                 <nav className="flex flex-wrap items-center gap-x-1 gap-y-2">
                   {visibleBreadcrumbs.map((crumb) => (
                     <span
-                      key={crumb.href || "ellipsis"}
+                      key={crumb.href || crumb.label}
                       className="flex items-center gap-1"
                     >
                       {crumb.href ? (
@@ -249,7 +260,7 @@ export default async function Page(props: {
 
             {/* Main content */}
             <div className="w-full flex-1 flex flex-col text-secondary-foreground *:data-[slot=alert]:first:mt-0">
-              <MDX components={mdxComponents} />
+              <MDX components={{ ...mdxComponents, IntentAPI }} />
             </div>
           </div>
 
@@ -278,7 +289,7 @@ export default async function Page(props: {
       </div>
 
       {/* Right sidebar - On This Page */}
-      {hideRightSidebar ? (
+      {isApiRoute ? null : hideRightSidebar ? (
         <div className="hidden xl:block xl:w-70 2xl:w-80 xl:pr-10 2xl:pr-20" />
       ) : (
         <div className="sticky top-[calc(var(--header-height)+1px)] z-30 ml-auto hidden h-[calc(100svh-var(--header-height)-1px)] xl:w-70 2xl:w-80 flex-col gap-4 ui-16 xl:flex xl:pr-10 2xl:pr-20">

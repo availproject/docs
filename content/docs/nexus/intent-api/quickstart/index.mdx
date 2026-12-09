@@ -1,0 +1,135 @@
+---
+title: "Quickstart"
+sidebarTitle: "Quickstart"
+description: "Quote, sign, submit and track your first cross-chain intent."
+---
+
+This guide moves 10 USDC from Arbitrum to Base. You will request a quote, sign it with the user's wallet, submit it, and poll until it settles. The examples use `fetch` and [viem](https://viem.sh).
+
+<Callout type="info">
+The examples call the canary deployment. Every request needs the `x-nexus-client-id` header; see [Headers](/docs/nexus/intent-api/overview#headers).
+</Callout>
+
+<Steps>
+
+### Set up a client
+
+```ts title="intent-client.ts"
+import { createWalletClient, custom } from "viem";
+import { arbitrum } from "viem/chains";
+
+const BASE_URL = "https://nexus-v2.canary.avail.so/middleware/api/v1/intent";
+
+const headers = {
+  "content-type": "application/json",
+  "x-nexus-client-id": "acme-wallet",
+};
+
+const wallet = createWalletClient({
+  chain: arbitrum,
+  transport: custom(window.ethereum),
+});
+const [account] = await wallet.requestAddresses();
+```
+
+### Request a quote
+
+Ask for an `exactInput` quote: spend exactly 10 USDC on Arbitrum and receive USDC on Base.
+
+```ts
+const quote = await fetch(`${BASE_URL}/quote`, {
+  method: "POST",
+  headers,
+  body: JSON.stringify({
+    sender: account,
+    tradeType: "exactInput",
+    input: [
+      {
+        chainId: "EVM_42161",
+        token: "0xaf88d065e77c8cC2239327C5EDb3A432268e5831", // USDC on Arbitrum
+        amount: "10000000", // 10 USDC
+      },
+    ],
+    output: {
+      chainId: "EVM_8453",
+      token: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", // USDC on Base
+    },
+  }),
+}).then((res) => res.json());
+
+if (!quote.isExecutable) {
+  // The sender cannot cover a leg plus its deposit fee.
+  console.warn(quote.executionWarnings);
+}
+```
+
+The response includes the expected output, `minAmountOut`, `fees`, `expiry`, the `rff` to execute, and `submitRequirements`, which lists every signature the submission needs.
+
+### Sign what the quote asks for
+
+`submitRequirements.requiredSignatures` always starts with the intent signature. A source token that supports permits adds one gas-free EIP-712 approval entry.
+
+```ts
+const signatures = [];
+
+for (const required of quote.submitRequirements.requiredSignatures) {
+  const signature =
+    required.kind === "intent"
+      ? await wallet.signMessage({
+          account,
+          message: { raw: required.data.message },
+        })
+      : await wallet.signTypedData({ account, ...required.data });
+
+  const { data, ...envelope } = required;
+  signatures.push({ ...envelope, signature });
+}
+```
+
+<Callout type="warning">
+An allowance whose `authorizationType` is `approve` has no permit. Send the transaction in `allowances[].approval` from the user's wallet before submitting, or the submission fails with `INSUFFICIENT_ALLOWANCE`.
+</Callout>
+
+### Submit the intent
+
+Send the quote's `provider`, `fees`, `quoteSignature` and `rff` back unchanged, with the signatures.
+
+```ts
+const submitted = await fetch(`${BASE_URL}/submit`, {
+  method: "POST",
+  headers,
+  body: JSON.stringify({
+    provider: quote.provider,
+    fees: quote.fees,
+    quoteSignature: quote.quoteSignature,
+    rff: quote.rff,
+    signatures,
+  }),
+}).then((res) => res.json());
+```
+
+If `submitRequirements.requiresNativeTxReceipts` is `true`, the intent spends a native token. Send each transaction in `quote.nativeTransactions`, then include their hashes as `nativeTxReceipts` in the submission.
+
+### Track the intent
+
+Poll the status route with the quote id until the intent reaches `fulfilled` or `expired`.
+
+```ts
+let status;
+do {
+  await new Promise((resolve) => setTimeout(resolve, 3000));
+  status = await fetch(`${BASE_URL}/status/${submitted.quoteId}`, {
+    headers,
+  }).then((res) => res.json());
+} while (status.status !== "fulfilled" && status.status !== "expired");
+```
+
+`substatus` gives finer progress, such as `awaiting_source_deposit` or `awaiting_destination_fulfillment`.
+
+</Steps>
+
+## Next steps
+
+- Read the [API Overview](/docs/nexus/intent-api/overview) for every route and the shared conventions.
+- Use [Get Chains](/docs/nexus/intent-api/reference/get-chains) and [Get Tokens](/docs/nexus/intent-api/reference/get-tokens) to build a route picker.
+- Try each request interactively from its page in the [API Reference](/docs/nexus/intent-api/reference/get-quote).

@@ -1,0 +1,75 @@
+---
+title: "API Overview"
+sidebarTitle: "Overview"
+description: "Every Intent API route, what it is for, and the conventions they share."
+---
+
+The Intent API quotes and executes cross-chain intents over HTTP. A single quote can draw on several source chains, pick a route across every enabled provider (Nexus, Mayan and Relay), and settle on one destination. If you are new to the API, start with the [Quickstart](/docs/nexus/intent-api/quickstart).
+
+<Callout type="info">
+The full [OpenAPI specification](https://nexus-v2.canary.avail.so/middleware/openapi/json) is public. Use it to generate types or clients, or import it into tools such as Postman.
+</Callout>
+
+## Base URL
+
+```txt
+https://nexus-v2.canary.avail.so/middleware
+```
+
+This is the canary deployment. Every route below sits under `/api/v1/intent`.
+
+## Headers
+
+Every route takes the same headers.
+
+| Header | Required | Value |
+| --- | --- | --- |
+| `x-nexus-client-id` | Yes | A stable string that identifies you, such as your company or product name. Treat it as permanent: changing it later splits your history in two. |
+| `x-nexus-api-key` | For reserved client ids | The API key issued with your reserved client id. An unreserved client id may omit it. Any key that is sent must be valid. |
+| `x-nexus-attempt-id` | No | Your id for one user operation, such as a UUID, sent unchanged on every request of that operation (quote, submit, status) so they can be traced together. 1 to 128 visible ASCII characters; any other value is ignored. |
+
+A request without `x-nexus-client-id` is rejected with `400 INVALID_REQUEST` and the subcode `MISSING_CLIENT_ID`. A missing, wrong or revoked API key for a reserved client id, or a key sent with an unreserved one, is rejected with `401 UNAUTHORIZED`.
+
+## Conventions
+
+- **Chain ids** are strings of the form `EVM_<chainId>`, for example `EVM_42161` for Arbitrum One.
+- **Amounts** are integer strings in the token's base units. 1 USDC (6 decimals) is `"1000000"`.
+- **Preview chains** are hidden from the chain, token and balance routes unless you pass `?channel=preview`.
+
+## Core
+
+The three routes that move funds, in the order you call them.
+
+- [Get Quote](/docs/nexus/intent-api/reference/get-quote): Quotes an `exactInput` or `exactOutput` intent across every enabled provider, as a cross-chain transfer or with a swap into another token. Returns the route, fees, the RFF to execute, and every signature the submission needs.
+- [Submit Intent](/docs/nexus/intent-api/reference/submit-intent): Executes a quote. Send the quote's fees, `quoteSignature` and RFF back unchanged, together with the user's signatures.
+- [Get Intent Status](/docs/nexus/intent-api/reference/get-intent-status): Tracks a submitted intent by its quote id, from `created` through `deposited` to `fulfilled` or `expired`.
+
+## RFFs
+
+An RFF (request for funds) is the on-chain record of an intent. These routes read RFFs directly.
+
+- [Get RFF](/docs/nexus/intent-api/reference/get-rff): Fetches one RFF and its source-leg data by hash, whichever provider routed it.
+- [List RFFs](/docs/nexus/intent-api/reference/list-rffs): Lists Nexus RFFs, filtered by user, status, deposit and fulfilment.
+- [List External RFFs](/docs/nexus/intent-api/reference/list-external-rffs): Lists RFFs routed through external providers, with sender, recipient, sorting and pagination filters.
+
+## Utilities
+
+Routes for building a picker before the user asks for a quote.
+
+- [Get Chains](/docs/nexus/intent-api/reference/get-chains): Lists supported chains. Pin a source to see where it can go (`asDestination`), or pin a destination to see what can pay for it (`asSource`).
+- [Get Tokens](/docs/nexus/intent-api/reference/get-tokens): Lists the token catalog with decimals, provider support, verification status and permit metadata.
+- [Get Balances](/docs/nexus/intent-api/reference/get-balances): Lists an account's routable holdings, with the full and usable balance for each.
+
+## Quote errors
+
+A quote that cannot be routed returns one of these subcodes:
+
+| Status · Subcode | Meaning |
+| --- | --- |
+| `422` · `INPUT_BELOW_DEPOSIT_FEE` | Every unroutable source is below its deposit fee. |
+| `422` · `NO_ROUTE_TO_DESTINATION` | Every provider refuses the destination. |
+| `422` · `INTENT_REFUSED` | The sources are routable, but every provider refused this intent. |
+| `422` · `DESTINATION_CALLS_UNSUPPORTED` | The request has `destinationCalls`, but the route is not a single-source Relay route. |
+| `502` · `PROVIDER_UNAVAILABLE` | Every provider failed on its own side. This is the only error worth retrying unchanged. |
+
+The quote's `sourceVerdicts` array explains what happened to each source: `selected`, `unused`, or `unroutable` with a reason.
