@@ -31,8 +31,7 @@ const nexusCategories = [
     href: "/docs/nexus/widgets",
     icon: <UiElementsIcon />,
     title: "Widgets",
-    description:
-      "Nexus Widget — a drop-in component for cross-chain swap, send, and deposit flows.",
+    description: "Add cross-chain deposits with a drop-in React component.",
   },
   {
     href: "/docs/nexus/nexus-sdk/get-started/installation",

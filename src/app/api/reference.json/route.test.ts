@@ -140,7 +140,11 @@ describe("GET /api/reference.json", () => {
 
     expect(data.nexus.sdks.nexus_core.package).toBeDefined();
     expect(data.nexus.sdks.nexus_core.docs).toMatch(/^\/docs\//);
-    expect(data.nexus.sdks.nexus_widgets.registry).toBeDefined();
+    expect(data.nexus.sdks.nexus_widgets.package).toBe(
+      "@avail-project/widgets",
+    );
+    expect(data.nexus.sdks.nexus_widgets.minimum_version).toBe("3.0.0");
+    expect(data.nexus.sdks.nexus_widgets.modes).toEqual(["deposit"]);
     expect(data.nexus.sdks.nexus_widgets.docs).toMatch(/^\/docs\//);
   });
 

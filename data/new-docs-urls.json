@@ -8,7 +8,7 @@
   {
     "path": "/docs/ai-features",
     "title": "AI-Friendly Features",
-    "description": "How AI agents and LLMs can interact with Avail documentation — llms.txt, markdown access, MCP servers, agent skills, and more.",
+    "description": "How AI agents and LLMs can interact with AVAIL documentation — llms.txt, markdown access, structured data, and agent skills.",
     "filePath": "content/docs/ai-features/index.mdx"
   },
   {
@@ -823,7 +823,7 @@
   },
   {
     "path": "/docs/nexus",
-    "title": "Avail Nexus",
+    "title": "AVAIL Nexus",
     "description": "Build cross-chain applications with intent-based bridging, swaps, and chain abstraction.",
     "filePath": "content/docs/nexus/index.mdx"
   },
@@ -896,19 +896,19 @@
   {
     "path": "/docs/nexus/fastbridge",
     "title": "FastBridge",
-    "description": "A unified cross-chain bridge by Avail. Move and swap tokens across multiple EVM chains in a single transaction, with no gas tokens required.",
+    "description": "A unified cross-chain bridge by AVAIL. Move and swap tokens across multiple EVM chains in a single transaction, with no gas tokens required.",
     "filePath": "content/docs/nexus/fastbridge/index.mdx"
   },
   {
     "path": "/docs/nexus/get-started",
-    "title": "Get Started with Avail Nexus",
-    "description": "Build cross-chain apps with Avail Nexus — accept payments from any chain, swap tokens across ecosystems, and execute contracts remotely.",
+    "title": "Get Started with AVAIL Nexus",
+    "description": "Build cross-chain apps with AVAIL Nexus — accept payments from any chain, swap tokens across ecosystems, and execute contracts remotely.",
     "filePath": "content/docs/nexus/get-started/index.mdx"
   },
   {
     "path": "/docs/nexus/migration",
     "title": "Migration Guides",
-    "description": "Version-by-version upgrade guides for the Nexus SDK and Avail Widgets.",
+    "description": "Version-by-version upgrade guides for the Nexus SDK and AVAIL Widgets.",
     "filePath": "content/docs/nexus/migration/index.mdx"
   },
   {
@@ -925,8 +925,8 @@
   },
   {
     "path": "/docs/nexus/migration/widgets-legacy-to-nexus-widget",
-    "title": "Migrate to Nexus Widget",
-    "description": "Migrate from the legacy standalone elements to the unified Nexus Widget component.",
+    "title": "Migrate to Nexus Widget v3",
+    "description": "Move from the shadcn registry or an older npm version to Nexus Widget v3 and replace deprecated modes.",
     "filePath": "content/docs/nexus/migration/widgets-legacy-to-nexus-widget/index.mdx"
   },
   {
@@ -1088,7 +1088,7 @@
   {
     "path": "/docs/nexus/nexus-sdk/v2/reference",
     "title": "SDK Reference",
-    "description": "API reference for the Avail Nexus SDK bridge, swap, and balance methods.",
+    "description": "API reference for the AVAIL Nexus SDK bridge, swap, and balance methods.",
     "filePath": "content/docs/nexus/nexus-sdk/v2/reference/index.mdx"
   },
   {
@@ -1184,7 +1184,7 @@
   {
     "path": "/docs/nexus/nexus-sdk/widgets",
     "title": "Widgets Reference",
-    "description": "A shadcn-based component library for Nexus — the widget ships swap, send, and deposit UI in one component.",
+    "description": "Install the Nexus Widget npm package to add cross-chain deposits to a React app.",
     "filePath": "content/docs/nexus/nexus-sdk/widgets/index.mdx"
   },
   {
@@ -1196,37 +1196,43 @@
   {
     "path": "/docs/nexus/widgets",
     "title": "Get Started",
-    "description": "Install and configure Avail Widgets in your React project. Nexus Widget is the single unified component for all swap, send, and deposit flows.",
+    "description": "Install Nexus Widget v3 and add cross-chain deposits to your React app.",
     "filePath": "content/docs/nexus/widgets/index.mdx"
   },
   {
     "path": "/docs/nexus/widgets/deposit",
-    "title": "Deposit Widget",
-    "description": "Route funds into a configured protocol or app action with Nexus intents.",
+    "title": "Deposit (exact output)",
+    "description": "Configure a Nexus deposit that receives an exact amount on a fixed destination chain.",
     "filePath": "content/docs/nexus/widgets/deposit.mdx"
   },
   {
+    "path": "/docs/nexus/widgets/deposit-exact-input",
+    "title": "Deposit (exact input)",
+    "description": "Let users choose the tokens and exact amounts to spend on a deposit.",
+    "filePath": "content/docs/nexus/widgets/deposit-exact-input.mdx"
+  },
+  {
     "path": "/docs/nexus/widgets/mcp-and-agent-skills",
-    "title": "MCP & Agent Skills",
-    "description": "Use agent skills and the shadcn MCP server to install and integrate Avail Widgets.",
+    "title": "Integrate with an AI agent",
+    "description": "Give a coding agent current instructions for integrating Nexus Widget v3.",
     "filePath": "content/docs/nexus/widgets/mcp-and-agent-skills/index.mdx"
   },
   {
     "path": "/docs/nexus/widgets/swaps",
-    "title": "Swap and Bridge Widget",
-    "description": "Swap and bridge assets with the unified Nexus intent flow.",
+    "title": "Swap and Bridge Widget (deprecated)",
+    "description": "Replace the deprecated Swap and Bridge Widget with a Nexus Intent API or SDK integration.",
     "filePath": "content/docs/nexus/widgets/swaps.mdx"
   },
   {
     "path": "/docs/nexus/widgets/transfer",
-    "title": "Send Widget",
-    "description": "Route funds to a recipient with Nexus intents.",
+    "title": "Send Widget (deprecated)",
+    "description": "Replace the deprecated Send Widget with a Nexus Intent API or SDK integration.",
     "filePath": "content/docs/nexus/widgets/transfer.mdx"
   },
   {
     "path": "/docs/nexus/widgets/unified-balance",
-    "title": "Unified Balance",
-    "description": "Deprecated. Unified balance is now built into the Nexus Widget.",
+    "title": "Unified Balance (deprecated)",
+    "description": "Replace the standalone Unified Balance component with the Nexus SDK balance query.",
     "filePath": "content/docs/nexus/widgets/unified-balance.mdx"
   }
 ]

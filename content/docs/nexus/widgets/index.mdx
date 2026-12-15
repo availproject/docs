@@ -1,320 +1,88 @@
 ---
 title: Get Started
-description: Install and configure AVAIL Widgets in your React project. Nexus Widget is the single unified component for all swap, send, and deposit flows.
+description: Install Nexus Widget v3 and add cross-chain deposits to your React app.
 ---
 
-import { Button } from "@/components/ui/button";
-import { SquareArrowUpRight } from "lucide-react";
+Nexus Widget is a React component for mainnet EVM deposits. Set `config.mode` to `"deposit"`, the only supported widget mode. The widget calls the Nexus Intent API directly for routed deposits and uses your wallet provider for wallet operations.
 
-AVAIL Widgets are shadcn-based components built on the Nexus SDK. **Nexus Widget** — the single unified component — handles swap, send, and deposit across chains.
+<Callout type="warning" title="Breaking changes in Widgets v3">
+  Use `@avail-project/widgets` **3.0.0 or later** for active maintenance. Earlier npm versions, the shadcn distribution, and the Swap and Send modes are deprecated. Deposit integrations must pass the host wallet provider explicitly. See the [Widgets v3 migration guide](/docs/nexus/migration/widgets-legacy-to-nexus-widget#breaking-changes) for the full list and upgrade steps.
+</Callout>
+
+## Install Nexus Widget
+
+```bash
+npm install @avail-project/widgets@^3.0.0
+```
+
+The package requires Node.js 24.11 or later and an existing React and React DOM installation (18.2 through 19.x). Install only the widget package in an existing React app. The widget calls the Intent API directly and requires no `@avail-project/nexus-core` dependency. Reuse the EIP-1193 provider from your app's wallet connector.
+
+## Connect your wallet
+
+Pass your app's EIP-1193 wallet provider to `NexusProvider`. Use the same wallet connection for the widget and the rest of your app. Before the wallet connects, pass `undefined`. When the user starts a deposit, `config.onConnect` can open your app's wallet picker. Pass the connected provider when the user finishes connecting, and clear it on disconnect.
+
+```tsx
+"use client";
+
+import { NexusProvider, NexusWidget, type HostWallet } from "@avail-project/widgets";
+
+export function DepositPanel({
+  provider,
+  openWalletPicker,
+  recipient,
+  clientId,
+}: {
+  provider?: HostWallet;
+  openWalletPicker: () => void;
+  recipient: `0x${string}`;
+  clientId: string;
+}) {
+  return (
+    <NexusProvider provider={provider} config={{ identity: { clientId } }}>
+      <NexusWidget
+        config={{
+          mode: "deposit",
+          route: "exactOut",
+          title: "Deposit USDC",
+          destination: {
+            chainId: 8453,
+            token: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            recipient,
+          },
+          onConnect: openWalletPicker,
+          appearance: { theme: "system" },
+        }}
+      />
+    </NexusProvider>
+  );
+}
+```
+
+This example receives USDC at a fixed address on Base. Use a recipient your app controls or obtains from its integration flow. To attach a provider imperatively, call `useNexus().handleInit(provider)` from inside `NexusProvider` and call `handleDisconnect()` when that wallet disconnects. If you pass `connectedAddress` to the widget, it must match the account reported by the provider.
+
+## Choose a deposit route
 
 <IconCardGrid>
   <IconCard
     icon={<Wallet />}
-    title="Deposit (exact-output-mode)"
-    description="Enter the exact amount to deposit; widget suggests and quotes tokens to spend."
+    title="Exact-output deposits"
+    description="Enter the deposit amount and choose how to fund it."
     href="/docs/nexus/widgets/deposit"
   />
   <IconCard
     icon={<Wallet />}
-    title="Deposit (exact-input-mode)"
-    description="Choose tokens and amounts to spend; widget quotes and deposits the received amount."
+    title="Exact-input deposits"
+    description="Choose which tokens and amounts to spend, then review the deposit amount."
     href="/docs/nexus/widgets/deposit-exact-input"
-  />
-  <IconCard
-    icon={<Swap />}
-    title="Swap and Bridge Widget"
-    description="Swap and bridge assets across chains with the unified Nexus intent flow."
-    href="/docs/nexus/widgets/swaps"
-  />
-  <IconCard
-    icon={<Send />}
-    title="Send Widget"
-    description="Send assets to any recipient on any chain with built-in progress tracking."
-    href="/docs/nexus/widgets/transfer"
   />
 </IconCardGrid>
 
-## Try It Live
-
-<video
-  className="mt-6 w-full rounded-md border border-border"
-  autoPlay
-  controls
-  loop
-  muted
-  playsInline
-  preload="metadata"
->
-  <source src="/videos/nexus-widgets/deposit-widget-demo.mp4" type="video/mp4" />
-</video>
-
-<Button asChild className="mt-4">
-  <a
-    href="https://configurator.availproject.org/"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    Try Live Demo
-    <SquareArrowUpRight className="size-4" />
-  </a>
-</Button>
-
-## Install Nexus Widget
-
-**Nexus Widget** is the single unified component for all swap, send, and deposit flows. Choose your preferred install method:
-
-<Tabs defaultValue="npm">
-  <TabsList>
-    <TabsTrigger value="npm">NPM (Recommended)</TabsTrigger>
-    <TabsTrigger value="shadcn">shadcn/ui (Power Users)</TabsTrigger>
-  </TabsList>
-
-  <TabsContent value="npm" className="mt-4">
-
-### Install the package
-
-```bash
-npm install @avail-project/widgets
-```
-
-> **Peer dependencies:** `viem` and `wagmi` are required peer dependencies. Install them if you haven't already:
->
-> ```bash
-> npm install @avail-project/widgets viem wagmi @tanstack/react-query
-> ```
-
-The package ships pre-compiled — no additional dependency installs or file copying required.
-
-### Wrap your app with the provider
-
-```tsx showLineNumbers
-"use client";
-import { NexusProvider } from "@avail-project/widgets";
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <NexusProvider
-      config={{
-        network: "mainnet",
-        identity: { clientId: "YOUR_NEXUS_CLIENT_ID" },
-      }}
-    >
-      {children}
-    </NexusProvider>
-  );
-}
-```
-
-`NexusProvider` is mandatory — it creates the Nexus SDK client, exposes `useNexus()`, and every `NexusWidget` must be rendered inside it. See [Client ID](#client-id) for what `clientId` is and how to get one.
-
-### Initialize on wallet connect
-
-```tsx showLineNumbers
-"use client";
-import { useEffect } from "react";
-import { useAccount, useConnectorClient } from "wagmi";
-import type { EthereumProvider } from "@avail-project/nexus-core";
-import { useNexus } from "@avail-project/widgets";
-
-export function InitNexusOnConnect() {
-  const { status, connector } = useAccount();
-  const { data: walletClient } = useConnectorClient();
-  const { handleInit } = useNexus();
-
-  useEffect(() => {
-    if (status !== "connected") return;
-
-    void (async () => {
-      const mobileProvider = walletClient
-        ? ({ request: (args: unknown) => walletClient.request(args as never) } as EthereumProvider)
-        : undefined;
-      const desktopProvider = await connector?.getProvider();
-      const provider = mobileProvider ?? (desktopProvider as EthereumProvider | undefined);
-      if (!provider || typeof provider.request !== "function") return;
-      await handleInit(provider);
-    })();
-  }, [status, connector, walletClient, handleInit]);
-
-  return null;
-}
-```
-
-### Use the widget
-
-```tsx showLineNumbers
-import { NexusProvider, NexusWidget } from "@avail-project/widgets";
-
-export function App({ address }: { address?: `0x${string}` }) {
-  return (
-    <NexusProvider
-      config={{
-        network: "mainnet",
-        identity: { clientId: "YOUR_NEXUS_CLIENT_ID" },
-      }}
-    >
-      <NexusWidget config={{ mode: "swap" }} connectedAddress={address} />
-    </NexusProvider>
-  );
-}
-```
-
-If `NexusProvider` already wraps your app (as in the layout above), render `NexusWidget` anywhere beneath it and omit the extra provider.
-
-  </TabsContent>
-
-  <TabsContent value="shadcn" className="mt-4">
-
-<Callout type="info">
-  **For power users** who want full source control — copy the component files into your project and customize freely.
-</Callout>
-
-### Install shadcn/ui first
-
-<Steps>
-  <p className="mb-3">
-    If you haven't already, set up shadcn/ui in your project first. Follow the
-    official installation guide
-  </p>
-  <Button
-    asChild
-    variant="secondary"
-    size="sm"
-    className="inline-flex items-center gap-2 my-2 w-full"
-  >
-    <a
-      href="https://ui.shadcn.com/docs/installation"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="no-underline"
-    >
-      Install shadcn/ui
-      <SquareArrowUpRight className="size-4" />
-    </a>
-  </Button>
-  <p>Once installed, come back to continue with AVAIL Widgets.</p>
-</Steps>
-
-### Install Nexus Widget via CLI
-
-```bash
-npx shadcn@latest add availproject/widgets/nexus
-```
-
-This installs from the public GitHub registry and copies all required files and dependencies into your project.
-
-### Wrap your app with the provider
-
-```tsx showLineNumbers
-"use client";
-import NexusProvider from "@/components/nexus/NexusProvider";
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <NexusProvider
-      config={{
-        network: "mainnet",
-        identity: { clientId: "YOUR_NEXUS_CLIENT_ID" },
-      }}
-    >
-      {children}
-    </NexusProvider>
-  );
-}
-```
-
-`NexusProvider` is mandatory — it creates the Nexus SDK client, exposes `useNexus()`, and every `NexusWidget` must be rendered inside it. See [Client ID](#client-id) for what `clientId` is and how to get one.
-
-### Initialize on wallet connect
-
-```tsx showLineNumbers
-"use client";
-import { useEffect } from "react";
-import { useAccount, useConnectorClient } from "wagmi";
-import type { EthereumProvider } from "@avail-project/nexus-core";
-import { useNexus } from "@/components/nexus/NexusProvider";
-
-export function InitNexusOnConnect() {
-  const { status, connector } = useAccount();
-  const { data: walletClient } = useConnectorClient();
-  const { handleInit } = useNexus();
-
-  useEffect(() => {
-    if (status !== "connected") return;
-
-    void (async () => {
-      const mobileProvider = walletClient
-        ? ({ request: (args: unknown) => walletClient.request(args as never) } as EthereumProvider)
-        : undefined;
-      const desktopProvider = await connector?.getProvider();
-      const provider = mobileProvider ?? (desktopProvider as EthereumProvider | undefined);
-      if (!provider || typeof provider.request !== "function") return;
-      await handleInit(provider);
-    })();
-  }, [status, connector, walletClient, handleInit]);
-
-  return null;
-}
-```
-
-### Use the widget
-
-```tsx showLineNumbers
-import NexusProvider from "@/components/nexus/NexusProvider";
-import { NexusWidget } from "@/components/nexus/nexus";
-
-export function App({ address }: { address?: `0x${string}` }) {
-  return (
-    <NexusProvider
-      config={{
-        network: "mainnet",
-        identity: { clientId: "YOUR_NEXUS_CLIENT_ID" },
-      }}
-    >
-      <NexusWidget config={{ mode: "swap" }} connectedAddress={address} />
-    </NexusProvider>
-  );
-}
-```
-
-If `NexusProvider` already wraps your app (as in the layout above), render `NexusWidget` anywhere beneath it and omit the extra provider.
-
-  </TabsContent>
-</Tabs>
-
-- [Deposit (exact-output-mode)](/docs/nexus/widgets/deposit): `config.mode = "deposit"` (`route: "exactOutput"`, default) — enter the exact amount you want to deposit.
-- [Deposit (exact-input-mode)](/docs/nexus/widgets/deposit-exact-input): `config.mode = "deposit"` (`route: "exactInput"`) — choose one or more tokens to fund your deposit and review quoted returns.
-- [Swap and Bridge](/docs/nexus/widgets/swaps): `config.mode = "swap"` — swap and bridge assets through one unified intent flow.
-- [Send](/docs/nexus/widgets/transfer): `config.mode = "send"` — send assets to a recipient.
-
 ## Client ID
 
-`clientId` identifies **your app** (not an end user or wallet) to Nexus. Set it once on `NexusProvider`:
+Set a stable, public app ID in `NexusProvider.config.identity.clientId`. If you already have an ID from the Nexus team, reuse it. The widget accepts a per-instance `config.clientId` override. Set the provider-level value too if the provider mounts before the widget, so the initial balance read uses your app identity.
 
-```tsx showLineNumbers
-<NexusProvider
-  config={{
-    network: "mainnet",
-    identity: { clientId: "YOUR_NEXUS_CLIENT_ID" },
-  }}
->
-  {children}
-</NexusProvider>
-```
+The provider also accepts `config.apiBaseUrl` for a custom Nexus middleware endpoint, with a per-widget `config.apiBaseUrl` override. Keep any API key in a server-side proxy and point the widget at the proxy.
 
-<Callout type="warning" title="Treat clientId as required">
-  If you omit it, `NexusProvider` falls back to your site's hostname (for example `example.com`, or `localhost` for local and non-browser environments). Widgets still work, but the fallback is not a stable identity, and widget telemetry is only recorded when you pass an explicit `identity.clientId`. Always set it in production.
-</Callout>
+For console diagnostics, set `config.diagnostics` to `"warnings"` or `"errors"`. The default is `"off"` in production. To export telemetry, configure `config.telemetry` with `posthog.projectToken` or `signoz.logsUrl` and supply an explicit client ID. Set `NexusProvider.config.observability.disableLogging` to `true` to disable diagnostics and telemetry.
 
-- **One stable ID per integrating app.** Reuse the same value across environments and deployments of that app.
-- **Getting an ID.** Client IDs are currently allocated by the Nexus team — reach out to AVAIL to get one for your app. Don't ship the `YOUR_NEXUS_CLIENT_ID` placeholder.
-- **Both install methods.** The npm package and the shadcn component accept the same `config.identity` shape.
-- **Opting out.** To disable widget telemetry, set `observability: { disableLogging: true }` in the provider config.
+[Widgets v3 release notes](https://github.com/availproject/widgets-v2/releases/tag/v3.0.0)

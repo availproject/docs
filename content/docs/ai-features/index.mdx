@@ -1,6 +1,6 @@
 ---
 title: AI-Friendly Features
-description: How AI agents and LLMs can interact with AVAIL documentation — llms.txt, markdown access, MCP servers, agent skills, and more.
+description: How AI agents and LLMs can interact with AVAIL documentation — llms.txt, markdown access, structured data, and agent skills.
 ---
 
 AVAIL documentation is built to be consumed by AI agents, LLMs, and developer tools alongside human readers. This page describes every AI-friendly feature available.
@@ -21,8 +21,8 @@ AVAIL documentation is built to be consumed by AI agents, LLMs, and developer to
 | [Agent detection](#agent-detection) | Automatic | Identifies Claude, ChatGPT, Cursor, Perplexity via User-Agent |
 | [Copy for LLM](#page-actions) | Page sidebar | One-click copy of cleaned markdown for the current page |
 | [Ask AI](#page-actions) | Page sidebar | Open page context in v0, ChatGPT, or Claude |
-| [MCP Server](#mcp-server-for-avail-widgets) | shadcn MCP | Browse and install AVAIL Widgets via natural language |
-| [Agent Skills](#agent-skills) | skills.sh | Install Nexus SDK and Widgets skills for AI coding agents |
+| [Nexus Widget integration](#nexus-widget-integration) | npm | Add cross-chain deposits with Nexus Widget v3 |
+| [Agent Skills](#agent-skills) | skills.sh | Install Nexus SDK skills for AI coding agents |
 
 ---
 
@@ -165,83 +165,15 @@ Every documentation page includes AI actions in the right sidebar:
 
 ---
 
-## MCP Server for AVAIL Widgets
+## Nexus Widget integration
 
-The [AVAIL Widgets](/docs/nexus/widgets) registry supports the [Model Context Protocol (MCP)](https://modelcontextprotocol.io), allowing AI assistants to browse, search, and install the Nexus Widget with natural language.
-
-### Quick Setup
-
-<Steps>
-
-### Add the AVAIL Widgets registry
-
-Add to your project's `components.json`:
-
-```json title="components.json"
-{
-  "registries": {
-    "@avail-widgets": "https://widgets.availproject.org/r/{name}.json"
-  }
-}
-```
-
-### Initialize the MCP server
-
-<Tabs defaultValue="cursor">
-  <TabsList>
-    <TabsTrigger value="cursor">Cursor</TabsTrigger>
-    <TabsTrigger value="claude">Claude Code</TabsTrigger>
-    <TabsTrigger value="vscode">VS Code</TabsTrigger>
-  </TabsList>
-
-  <TabsContent value="cursor">
-
-```bash
-npx shadcn@latest mcp init --client cursor
-```
-
-Enable the shadcn MCP server in Cursor Settings.
-
-  </TabsContent>
-
-  <TabsContent value="claude">
-
-```bash
-npx shadcn@latest mcp init --client claude
-```
-
-Restart Claude Code and confirm with `/mcp`.
-
-  </TabsContent>
-
-  <TabsContent value="vscode">
-
-```bash
-npx shadcn@latest mcp init --client vscode
-```
-
-Open `.vscode/mcp.json`, click **Start** next to the shadcn server.
-
-  </TabsContent>
-</Tabs>
-
-### Use natural language to install components
-
-Once connected, try prompts like:
-
-- "Show me all available components in the AVAIL Widgets registry"
-- "Add @avail-widgets/nexus to my project"
-- "Set up the NexusProvider and render the Nexus Widget in swap mode"
-
-</Steps>
-
-For full details, see the [MCP & Agent Skills documentation](/docs/nexus/widgets/mcp-and-agent-skills).
+Use `@avail-project/widgets` 3.0.0 or later for deposits. For package installation and wallet wiring, see [Integrate with an AI agent](/docs/nexus/widgets/mcp-and-agent-skills). For earlier versions and deprecated modes, see the [Widgets v3 migration guide](/docs/nexus/migration/widgets-legacy-to-nexus-widget).
 
 ---
 
 ## Agent Skills
 
-[skills.sh](https://skills.sh) skills give AI coding agents (Codex, Claude Code, Cursor, etc.) deep context about the Nexus SDK and Widgets. Two skill packages are available:
+[skills.sh](https://skills.sh) skills give AI coding agents (Codex, Claude Code, Cursor, etc.) context about the Nexus SDK.
 
 ### Nexus SDK Skills
 
@@ -252,22 +184,6 @@ npx skills add availproject/nexus-sdk
 ```
 
 For full details, see the [Skills Integration reference](/docs/nexus/nexus-sdk/reference/utility-reference#skills-integration).
-
-### AVAIL Widgets Skills
-
-The [AVAIL Widgets](https://github.com/availproject/nexus-elements) repository ships skills that help agents scaffold and integrate the Nexus Widget for swaps, sends, and deposits.
-
-```bash
-# Install all Widgets skills
-npx skills add availproject/nexus-elements
-
-# Install a single skill
-npx skills add https://github.com/availproject/nexus-elements --skill nexus-widget-swaps
-```
-
-For the full list of available skills, see [MCP & Agent Skills](/docs/nexus/widgets/mcp-and-agent-skills#agent-skills).
-
-Browse all available skills at [skills.sh/availproject/nexus-elements](https://skills.sh/availproject/nexus-elements) and [skills.sh/availproject/nexus-sdk](https://skills.sh/availproject/nexus-sdk).
 
 ---
 
