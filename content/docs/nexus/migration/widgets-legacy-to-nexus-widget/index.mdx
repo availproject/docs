@@ -1,137 +1,52 @@
 ---
-title: "Migrate to Nexus Widget"
-description: Migrate from the legacy standalone elements to the unified Nexus Widget component.
+title: Migrate to Nexus Widget v3
+description: Move from the shadcn registry or an older npm version to Nexus Widget v3 and replace deprecated modes.
 ---
 
-AVAIL Widgets consolidates all standalone cross-chain widgets into a single component: **Nexus Widget**. If your app uses `SwapWidget`, `FastBridge`, `FastTransfer`, `NexusDeposit`, `UnifiedBalance`, or `ViewHistory`, this guide maps each to its replacement.
-
-## What changed
-
-| Legacy component | Status | Replacement |
-| --- | --- | --- |
-| `SwapWidget` | Removed | `NexusWidget` with `config.mode = "swap"` |
-| `FastBridge` | Removed | `NexusWidget` with `config.mode = "swap"` |
-| `FastTransfer` | Removed | `NexusWidget` with `config.mode = "send"` |
-| `NexusDeposit` / `BridgeDeposit` | Removed | `NexusWidget` with `config.mode = "deposit"` |
-| `UnifiedBalance` | Removed | Inline balance views inside Nexus Widget |
-| `ViewHistory` | Removed | For programmatic intent history, use the SDK's [`listIntents`](/docs/nexus/nexus-sdk/reference/list-intents) |
-
-## 1. Install Nexus Widget
-
-```bash
-npx shadcn@latest add availproject/widgets/nexus
-```
-
-The install places the widget under `components/nexus/` and pins `@avail-project/nexus-core` v2. If you are also upgrading direct SDK usage, see the [SDK v1 → v2 guide](/docs/nexus/migration/sdk-v1-to-v2).
-
-## 2. Replace components
-
-### Swaps and bridges
-
-```diff
--import { SwapWidget } from "@/components/avail-widgets/swaps";
-+import { NexusWidget } from "@/components/nexus/nexus";
-
--<SwapWidget
--  address={address}
--  prefillSourceToken="0xaf..."
--  prefillDestToken="0x83..."
--/>
-+<NexusWidget
-+  connectedAddress={address}
-+  config={{
-+    mode: "swap",
-+    destination: {
-+      chain: 8453,
-+      tokens: [{ address: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", symbol: "USDC", decimals: 6 }],
-+    },
-+  }}
-+/>
-```
-
-### Sends and transfers
-
-```diff
--import { FastTransfer } from "@/components/avail-widgets/transfer";
-+import { NexusWidget } from "@/components/nexus/nexus";
-
--<FastTransfer address={address} recipient="0xRecipient..." amount="10" />
-+<NexusWidget
-+  connectedAddress={address}
-+  config={{
-+    mode: "send",
-+    destination: {
-+      chain: 8453,
-+      tokens: [{ address: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", symbol: "USDC", decimals: 6 }],
-+    },
-+    recipientAddress: "0xRecipient...",
-+    prefill: { amount: "10" },
-+  }}
-+/>
-```
-
-### Protocol deposits
-
-```diff
--import { NexusDeposit } from "@/components/avail-widgets/deposit";
-+import { NexusWidget } from "@/components/nexus/nexus";
-
--<NexusDeposit
--  address={address}
--  contractAddress="0xContract..."
--  tokenAddress="0xToken..."
--/>
-+<NexusWidget
-+  connectedAddress={address}
-+  config={{
-+    mode: "deposit",
-+    destination: {
-+      chain: 8453,
-+      tokens: [{ address: "0xToken...", symbol: "USDC", decimals: 6 }],
-+    },
-+    depositAddress: "0xContract...",
-+    executeDeposit: (symbol, tokenAddress, amount, chainId, user) => ({
-+      to: "0xContract...",
-+      data: "0xCalldata...",
-+      tokenApproval: { toTokenAddress: tokenAddress, amount, spender: "0xContract..." },
-+    }),
-+  }}
-+/>
-```
-
-See the [Deposit Widget page](/docs/nexus/widgets/deposit) for the full `executeDeposit` contract.
-
-## 3. Provider updates
-
-`NexusProvider` is still required — `NexusWidget` must be rendered inside it. Update its import to the new unified location and pass your `clientId` through `config.identity`:
-
-```tsx
-import NexusProvider from "@/components/nexus/NexusProvider";
-
-<NexusProvider
-  config={{
-    network: "mainnet",
-    identity: { clientId: "YOUR_NEXUS_CLIENT_ID" },
-  }}
->
-  {children}
-</NexusProvider>;
-```
-
-If you don't pass a `clientId`, the provider falls back to your site's hostname, which is not a stable app identity and doesn't enable widget telemetry. See [Client ID](/docs/nexus/widgets#client-id).
-
-SDK initialization on wallet connect is unchanged in shape — resolve the EIP-1193 provider from your wallet library and pass it to `handleInit` from `useNexus()`. See [Get Started](/docs/nexus/widgets).
-
-## 4. Custom modifications
-
-<Callout type="warning" title="Local modifications are not carried over">
-The install writes new files under `components/nexus/`. Customizations you made inside the legacy `components/avail-widgets/` folders (theme colors, analytics hooks, transaction overrides) are **not** transferred automatically. Back up the legacy folders before deleting them.
+<Callout type="warning" title="Widgets v3 deprecations">
+  Install `@avail-project/widgets` **3.0.0 or later** for active maintenance. npm releases below 3.0.0 and the shadcn distribution are deprecated. Nexus Widget supports only `mode: "deposit"`. For swaps, bridges, and sends, use the Nexus Intent API directly or build a custom flow with the Nexus SDK.
 </Callout>
 
-Recommended workflow:
+## Breaking changes
 
-1. **Back up** your existing legacy component folders outside the git workspace.
-2. **Install** Nexus Widget with the command above.
-3. **Prefer callbacks over forks** — `onStart`, `onComplete(explorerUrl)`, `onError(message)`, and `onConnectClick` cover the common customization points without modifying widget source.
-4. **Port UI styles** into `components/nexus/nexus.tsx` and its child files using your Tailwind theme.
-5. **Delete** the legacy folders once the new widget is verified.
+| Area | What to change in v3 |
+| --- | --- |
+| Package and runtime | Install from npm and use Node.js 24.11 or later with React and React DOM 18.2 through 19.x. Replace imports from copied registry files with imports from `@avail-project/widgets`. |
+| Modes and network | Use `mode: "deposit"` on mainnet EVM chains. Replace `"swap"` and `"send"` with an [API or SDK integration](#replace-deprecated-widget-modes). |
+| Wallet connection | Pass an EIP-1193 provider through `NexusProvider.provider` or `useNexus().handleInit(provider)`. Use `connectedAddress` only to verify the active wallet address. Replace `deinitializeNexus()` with `handleDisconnect()` if your app attaches the wallet imperatively. |
+| SDK access | Replace calls to `useNexus().nexusSDK` and its balance and intent helpers with a separate Nexus SDK client or direct API calls. The widget handles its own intent requests. |
+| Contract execution | Keep your existing deposit destination and route fields. Validate `executeDeposit` against the [v3 transaction builder requirements](/docs/nexus/widgets/deposit#executedeposit). Routed contract calls require explicit beneficiary support. |
+| Removed options | Replace `NexusProvider.config.debug` with `NexusWidget.config.diagnostics`. Remove provider `mode`, `surfaceName`, and `surfaceVersion`, and the widget's `onReceiveAssetChange` prop. |
+
+## Migrate from shadcn or an earlier npm version
+
+1. **Install the npm package.** Run the command below to install or upgrade. React and React DOM are the only peer dependencies. The widget now calls the Nexus Intent API directly.
+
+   ```bash
+   npm install @avail-project/widgets@^3.0.0
+   ```
+
+2. **Replace local imports.** If you copied the registry components into your app, import `NexusProvider` and `NexusWidget` from the npm package.
+
+   ```diff
+   -import NexusProvider from "@/components/nexus/NexusProvider";
+   -import { NexusWidget } from "@/components/nexus/nexus";
+   +import { NexusProvider, NexusWidget } from "@avail-project/widgets";
+   ```
+
+3. **Pass the wallet provider.** Supply the EIP-1193 provider from your wallet connector to `NexusProvider.provider` and set your public client ID in `config.identity.clientId`. Set `config.onConnect` to open your existing wallet picker. If you already attach a provider with `useNexus().handleInit(provider)`, that path remains available. Replace any use of the former SDK client exposed by the widget provider with a separate SDK integration. [Wallet setup](/docs/nexus/widgets#connect-your-wallet)
+4. **Update and test your deposit.** Keep `mode: "deposit"`. Existing `destination.chain`, `destination.tokens`, `depositAddress`, `executeDeposit`, and `exactInput` / `exactOutput` routes are supported. Check that `executeDeposit` returns positive `bigint` gas and that routed contract calls explicitly credit the beneficiary. Port local styling and behavior to `appearance` and lifecycle callbacks. [Deposit configuration](/docs/nexus/widgets/deposit#configuration)
+5. **Clean up the old integration.** Once your deposit works, remove the copied widget files and the AVAIL registry entry from `components.json` if you used it only for this widget. Remove direct dependencies installed solely for the old widget, including `@avail-project/nexus-core` if your app has no separate SDK integration.
+
+## Replace deprecated widget modes
+
+| Previous integration | Replacement |
+| --- | --- |
+| `mode: "swap"`, `SwapWidget`, `FastBridge` | Use the Nexus Intent API to quote and execute a swap or bridge. In the SDK, use [`swapWithExactIn`](/docs/nexus/nexus-sdk/reference/swap-methods/swap-exact-in) or [`swapWithExactOut`](/docs/nexus/nexus-sdk/reference/swap-methods/swap-exact-out). To bridge the same asset, supply the asset's address on each chain. |
+| `mode: "send"`, `FastTransfer` | For direct delivery, specify the recipient in the Nexus Intent API quote. With the current SDK, swap to the connected wallet and then send to the recipient in a separate destination-chain transaction. |
+| `NexusDeposit`, `BridgeDeposit` | Use [Nexus Widget in deposit mode](/docs/nexus/widgets). |
+| `UnifiedBalance`, `ViewHistory` | Use the SDK's [`getBalances`](/docs/nexus/nexus-sdk/reference/balances-and-tokens/get-balances) and [`listIntents`](/docs/nexus/nexus-sdk/reference/list-intents) to build standalone views. |
+
+### Use the Nexus Intent API directly
+
+Request a quote with `POST /api/v1/intent/quote`. For a send, set `recipient` to the destination wallet. It defaults to the sender when omitted. Follow any approval, signature, or native transaction instructions from the quote, submit the intent with `POST /api/v1/intent/submit`, then track it with `GET /api/v1/intent/status/{id}`. See the [Intent API schema used by Widgets v3](https://github.com/availproject/widgets-v2/blob/v3.0.0/src/api/schema.ts) for request and response fields and the [HTTP client](https://github.com/availproject/widgets-v2/blob/v3.0.0/src/api/client.ts) for the mainnet base URL and request headers.

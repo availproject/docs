@@ -522,7 +522,9 @@ const REFERENCE_DATA = {
         docs: "/docs/nexus/nexus-sdk",
       },
       nexus_widgets: {
-        registry: "https://widgets.availproject.org/r",
+        package: "@avail-project/widgets",
+        minimum_version: "3.0.0",
+        modes: ["deposit"],
         components: ["nexus"],
         docs: "/docs/nexus/widgets",
       },

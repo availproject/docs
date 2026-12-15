@@ -20,8 +20,8 @@ Unlike traditional bridges, FastBridge never requires native gas tokens. Fees ar
   </a>
 </div>
 
-<Callout>
-FastBridge is available today as a standalone interface, and is also built into the [FastBridge Widget](/docs/nexus/widgets) and the [Nexus SDK](/docs/nexus/nexus-sdk/get-started/installation) for embedding into any app.
+<Callout type="warning" title="Migrating from the FastBridge Widget">
+  Swap and bridge mode is deprecated in Widgets v3. Build a custom bridging interface with the [Nexus SDK](/docs/nexus/nexus-sdk/get-started/bridge-tokens) or [call the Nexus Intent API directly](/docs/nexus/migration/widgets-legacy-to-nexus-widget#use-the-nexus-intent-api-directly). See [breaking changes and migration steps](/docs/nexus/migration/widgets-legacy-to-nexus-widget#breaking-changes).
 </Callout>
 
 ## How it works
@@ -63,9 +63,9 @@ Security is backed by [AVAIL Nexus](/docs/nexus), which provides unified proof v
 <IconCardGrid>
   <IconCard
     icon={<Cube />}
-    title="FastBridge Widget"
-    description="Pre-built React component for cross-chain bridging and swaps."
-    href="/docs/nexus/widgets/swaps"
+    title="Nexus Intent API"
+    description="Quote, submit, and track cross-chain intents from your own interface."
+    href="/docs/nexus/migration/widgets-legacy-to-nexus-widget#use-the-nexus-intent-api-directly"
   />
   <IconCard
     icon={<CodeIcon />}

@@ -2,10 +2,9 @@
   "title": "Widgets",
   "pages": [
     "index",
+    "[Migrate to v3](/docs/nexus/migration/widgets-legacy-to-nexus-widget)",
     "deposit",
     "deposit-exact-input",
-    "swaps",
-    "transfer",
     "mcp-and-agent-skills"
   ]
 }
